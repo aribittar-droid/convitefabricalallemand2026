@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Convite — Visita à Fábrica Lallemand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Caslon+Display&family=Schibsted+Grotesk:wght@400;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #E6E4DF;
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    color: #2A2E28;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-head {
+    text-align: center;
+    padding: 46px 24px 8px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .page-head .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #1F6B3B;
+  }
+  .page-head h1 {
+    font-family: 'Spectral', Georgia, serif;
+    font-weight: 500;
+    font-size: 34px;
+    margin: 12px 0 0;
+    color: #1B2A1F;
+    letter-spacing: -0.01em;
+  }
+  .page-head p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(42,46,40,0.66);
+    max-width: 520px;
+    margin: 14px auto 0;
+  }
+  .hint {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 18px; padding: 8px 16px;
+    background: rgba(31,107,59,0.08);
+    border: 1px solid rgba(31,107,59,0.2);
+    border-radius: 999px;
+    font-size: 12.5px; color: #1F6B3B; font-weight: 600;
+  }
+  .rail {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 40px 32px 80px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .col { width: 430px; flex: 0 0 auto; }
+  .col .tag {
+    display: flex; align-items: baseline; gap: 10px; margin: 0 4px 14px;
+  }
+  .col .tag .letter {
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-weight: 800; font-size: 17px; color: #1B2A1F;
+  }
+  .col .tag .name {
+    font-family: 'Space Mono', monospace; font-size: 11.5px;
+    letter-spacing: 0.08em; text-transform: uppercase; color: rgba(42,46,40,0.6);
+  }
+  .col .desc { margin: 0 4px 16px; font-size: 13px; line-height: 1.5; color: rgba(42,46,40,0.6); }
+  /* phone frame */
+  .phone {
+    background: #1A1D19;
+    border-radius: 46px;
+    padding: 12px;
+    box-shadow: 0 30px 70px -20px rgba(30,40,28,0.45), 0 8px 24px rgba(0,0,0,0.12);
+  }
+  .screen {
+    position: relative;
+    height: 800px;
+    border-radius: 36px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #fff;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,0,0,0.2) transparent;
+  }
+  .screen::-webkit-scrollbar { width: 7px; }
+  .screen::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 4px; }
+  .screen::-webkit-scrollbar-track { background: transparent; }
+  /* notch */
+  .notch {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 130px; height: 26px; background: #1A1D19;
+    border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;
+    z-index: 50; pointer-events: none;
+  }
+  .scroll-hint {
+    position: sticky; bottom: 10px; margin: -34px auto 10px; width: max-content;
+    font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.1em;
+    color: rgba(0,0,0,0.32); pointer-events: none;
+  }
+  @media (max-width: 520px) {
+    .col { width: 100%; max-width: 430px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page-head">
+    <div class="eyebrow">Lallemand · Piracicaba/SP</div>
+    <h1>Convite — Visita à Fábrica</h1>
+    <p>Três direções visuais para o convite digital. Role dentro de cada celular para ver o convite completo. Arraste suas fotos para os espaços indicados e toque no botão de WhatsApp para testar a confirmação.</p>
+    <div class="hint">↓ Role dentro de cada tela · arraste fotos · teste o WhatsApp</div>
+  </div>
+
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="image-slot.js"></script>
+  <script src="invite-data.js"></script>
+  <script type="text/babel" src="invite-a.jsx"></script>
+  <script type="text/babel" src="invite-b.jsx"></script>
+  <script type="text/babel" src="invite-c.jsx"></script>
+  <script type="text/babel">
+    function Phone({ children }) {
+      return (
+        <div className="phone">
+          <div className="screen">
+            <div className="notch"></div>
+            {children}
+            <div className="scroll-hint">— fim do convite —</div>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const cols = [
+        { letter: "A", name: "Editorial Clean", desc: "Papel creme, serifa elegante e muito respiro. Sóbrio e atemporal.", comp: window.InviteA },
+        { letter: "B", name: "Imersiva", desc: "Verde profundo, dourado e foto full-bleed. Premium e marcante.", comp: window.InviteB },
+        { letter: "C", name: "Bio / Científica", desc: "Gráfica e moderna, com motivos de microbiologia e tipografia mono.", comp: window.InviteC },
+      ];
+      return (
+        <div className="rail">
+          {cols.map((c) => (
+            <div className="col" key={c.letter}>
+              <div className="tag">
+                <span className="letter">{c.letter}</span>
+                <span className="name">{c.name}</span>
+              </div>
+              <div className="desc">{c.desc}</div>
+              <Phone><c.comp /></Phone>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

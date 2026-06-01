@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Convite · Visita à Fábrica Lallemand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --dark: #0E2A1C;
+    --dark2: #12331F;
+    --panel: #143A26;
+    --gold: #C9A24B;
+    --gold-soft: #D9B96E;
+    --cream: #F2ECDD;
+    --mut: rgba(242,236,221,0.64);
+    --hair: rgba(201,162,75,0.32);
+    --disp: 'Libre Caslon Display', Georgia, serif;
+    --sans: 'Archivo', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #081A11;
+    font-family: var(--sans);
+    color: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+  }
+  /* faint backdrop texture on desktop */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(201,162,75,0.05), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(46,125,82,0.10), transparent 50%);
+  }
+  .invite {
+    position: relative; z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    background: var(--dark);
+    box-shadow: 0 40px 120px -30px rgba(0,0,0,0.7);
+  }
+
+  .kick {
+    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+    font-weight: 600; color: var(--gold); margin: 0;
+  }
+
+  /* ===== co-brand lockup ===== */
+  .lockup {
+    display: inline-flex; align-items: center; gap: 16px;
+    background: #fff; border-radius: 12px; padding: 9px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  }
+  .lockup img.inovagro { height: 40px; width: auto; display: block; }
+  .lockup img.lallemand { height: 27px; width: auto; display: block; }
+  .lockup .div { width: 1px; height: 30px; background: rgba(0,0,0,0.14); }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    height: clamp(540px, 86vh, 660px);
+    overflow: hidden;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .hero img.bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 38%;
+  }
+  .hero .veil {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg,
+      rgba(8,22,14,0.55) 0%, rgba(8,22,14,0.12) 28%,
+      rgba(8,22,14,0.55) 62%, rgba(14,42,28,0.93) 88%, var(--dark) 100%);
+  }
+  .hero .top { position: relative; z-index: 2; padding-top: 26px; }
+  .hero .bottom {
+    position: relative; z-index: 2; margin-top: auto;
+    width: 100%; text-align: center; padding: 0 30px 34px;
+  }
+  .hero .invites-you {
+    font-family: var(--disp); font-size: 16px; font-style: normal;
+    color: var(--cream); margin: 0 0 10px; letter-spacing: 0.01em;
+  }
+  .hero h1 {
+    font-family: var(--disp); font-weight: 400; font-size: 52px;
+    line-height: 1.02; margin: 6px 0 0; color: var(--cream);
+    text-shadow: 0 2px 30px rgba(0,0,0,0.45);
+  }
+  .datechip {
+    display: inline-flex; align-items: center; gap: 14px; margin-top: 22px;
+  }
+  .datechip .ln { width: 26px; height: 1px; background: var(--hair); }
+  .datechip span { font-size: 12.5px; letter-spacing: 0.16em; color: var(--cream); font-weight: 500; }
+
+  /* ===== generic section ===== */
+  .pad { padding: 0 32px; }
+  .intro { text-align: center; padding: 26px 34px 6px; }
+  .intro p {
+    font-family: var(--disp); font-size: 21px; line-height: 1.5;
+    color: var(--cream); margin: 0; text-wrap: pretty;
+  }
+
+  /* key facts */
+  .facts {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center;
+    margin: 34px 32px 0; border: 1px solid var(--hair);
+  }
+  .facts > div { padding: 18px 6px; }
+  .facts > div + div { border-left: 1px solid var(--hair); }
+  .facts .l { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .facts .v { font-family: var(--disp); font-size: 16px; color: var(--cream); margin-top: 8px; line-height: 1.2; }
+
+  /* experience */
+  .exp { text-align: center; padding: 46px 34px 0; }
+  .exp p { font-family: var(--disp); font-size: 20px; line-height: 1.5; color: var(--cream); margin: 14px auto 0; }
+
+  .band {
+    margin: 30px 0 0; height: 168px; width: 100%; overflow: hidden;
+    border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+  }
+  .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .hl { padding: 8px 32px 0; }
+  .hl .row {
+    display: flex; gap: 16px; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid var(--hair);
+  }
+  .hl .row:first-child { border-top: none; }
+  .hl .num { font-family: var(--disp); font-size: 18px; color: var(--gold); width: 30px; flex: 0 0 auto; }
+  .hl .t { font-weight: 600; font-size: 15px; color: var(--cream); }
+  .hl .d { font-size: 12.5px; color: var(--mut); margin-top: 3px; line-height: 1.4; }
+
+  /* site photo */
+  .site { padding: 40px 32px 0; }
+  .site .frame { padding: 7px; border: 1px solid var(--hair); }
+  .site img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .site .cap { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mut); text-align: center; margin-top: 12px; }
+
+  /* agenda */
+  .agenda { margin: 44px 24px 0; background: var(--dark2); border: 1px solid var(--hair); padding: 28px 26px; }
+  .agenda .head { text-align: center; }
+  .agenda h3 { font-family: var(--disp); font-weight: 400; font-size: 25px; margin: 8px 0 0; color: var(--cream); }
+  .agenda .when { font-size: 11px; letter-spacing: 0.1em; color: var(--mut); margin-top: 6px; }
+  .agenda .list { margin-top: 20px; }
+  .agenda .item { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(201,162,75,0.18); }
+  .agenda .item:first-child { border-top: none; }
+  .agenda .time { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; color: var(--gold); width: 46px; flex: 0 0 auto; }
+  .agenda .desc { font-size: 13.5px; color: var(--cream); line-height: 1.35; }
+
+  /* rsvp */
+  .rsvp { text-align: center; padding: 48px 34px 0; }
+  .rsvp h2 { font-family: var(--disp); font-weight: 400; font-size: 32px; margin: 0; color: var(--cream); }
+  .rsvp .note { font-size: 12.5px; line-height: 1.55; color: var(--mut); max-width: 300px; margin: 12px auto 0; }
+  .rsvp .deadline {
+    display: inline-block; margin-top: 16px; padding: 7px 16px;
+    border: 1px solid var(--hair); border-radius: 999px;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-soft); font-weight: 600;
+  }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 11px; text-decoration: none;
+    white-space: nowrap;
+    background: var(--gold); color: var(--dark); border: 1.5px solid var(--gold);
+    font-weight: 700; font-size: 15px; letter-spacing: 0.01em;
+    padding: 16px 32px; border-radius: 999px; margin-top: 24px;
+    transition: transform .15s, background .2s, color .2s, box-shadow .2s;
+    box-shadow: 0 10px 30px -8px rgba(201,162,75,0.5);
+  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 16px 38px -8px rgba(201,162,75,0.6); }
+  .btn-wa.done { background: transparent; color: var(--gold); box-shadow: none; }
+  .btn-wa svg { flex: 0 0 auto; }
+
+  /* footer */
+  .foot { margin-top: 46px; padding: 34px 32px 40px; text-align: center; border-top: 1px solid var(--hair); }
+  .foot .real { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mut); margin-bottom: 18px; }
+  .foot .small { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,236,221,0.4); margin-top: 22px; }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 44px; }
+    .intro p, .exp p { font-size: 19px; }
+    .lockup { gap: 12px; padding: 8px 13px; }
+    .lockup img.inovagro { height: 34px; }
+    .lockup img.lallemand { height: 23px; }
+  }
+</style>
+</head>
+<body>
+  <main class="invite" data-screen-label="Convite Lallemand">
+
+    <!-- HERO -->
+    <section class="hero">
+      <img class="bg" src="assets/hero.jpg" alt="Visita à fábrica Lallemand" />
+      <div class="veil"></div>
+      <div class="top">
+        <div class="lockup">
+          <img class="inovagro" src="assets/inovagro.png" alt="Inovagro" />
+          <span class="div"></span>
+          <img class="lallemand" src="assets/lallemand.webp" alt="Lallemand Plant Care" />
+        </div>
+      </div>
+      <div class="bottom">
+        <p class="kick">Convite exclusivo</p>
+        <p class="invites-you" style="margin-top:14px;">A Inovagro convida você para uma</p>
+        <h1>Visita à<br />Fábrica</h1>
+        <div class="datechip">
+          <span class="ln"></span>
+          <span>05 DE AGOSTO DE 2026</span>
+          <span class="ln"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <div class="intro">
+      <p>Uma experiência única para conhecer de perto, do micro-organismo ao campo, todo o processo de produção dos bioinsumos Lallemand.</p>
+    </div>
+
+    <!-- KEY FACTS -->
+    <div class="facts">
+      <div>
+        <div class="l">Data</div>
+        <div class="v">05 · Agosto<br />2026</div>
+      </div>
+      <div>
+        <div class="l">Horário</div>
+        <div class="v">08h30<br />às 11h00</div>
+      </div>
+      <div>
+        <div class="l">Local</div>
+        <div class="v">Piracicaba<br />São Paulo</div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="exp">
+      <p class="kick">A experiência</p>
+      <p>Veja a ciência viva por trás de cada produto biológico.</p>
+    </div>
+    <div class="band">
+      <img src="assets/production.jpg" alt="Linha de produção Lallemand" />
+    </div>
+    <div class="hl">
+      <div class="row">
+        <div class="num">01</div>
+        <div><div class="t">Linha de produção</div><div class="d">Tour guiado pelo coração da fábrica.</div></div>
+      </div>
+      <div class="row">
+        <div class="num">02</div>
+        <div><div class="t">Laboratório vivo</div><div class="d">Microbiologia e controle de qualidade.</div></div>
+      </div>
+      <div class="row">
+        <div class="num">03</div>
+        <div><div class="t">Especialistas</div><div class="d">Converse com quem desenvolve os produtos.</div></div>
+      </div>
+      <div class="row">
+        <div class="num">04</div>
+        <div><div class="t">Networking</div><div class="d">Café e conversa com os times Inovagro e Lallemand.</div></div>
+      </div>
+    </div>
+
+    <!-- SITE -->
+    <div class="site">
+      <div class="frame">
+        <img src="assets/site.jpg" alt="Unidade Lallemand em Piracicaba" />
+      </div>
+      <div class="cap">Unidade Lallemand · Piracicaba/SP</div>
+    </div>
+
+    <!-- AGENDA -->
+    <div class="agenda">
+      <div class="head">
+        <p class="kick">Programação</p>
+        <h3>Manhã</h3>
+        <div class="when">08h30 às 11h00</div>
+      </div>
+      <div class="list">
+        <div class="item"><div class="time">08h30</div><div class="desc">Recepção e café de boas-vindas</div></div>
+        <div class="item"><div class="time">09h00</div><div class="desc">Apresentação institucional Lallemand</div></div>
+        <div class="item"><div class="time">09h30</div><div class="desc">Tour guiado pela linha de produção</div></div>
+        <div class="item"><div class="time">10h15</div><div class="desc">Laboratório de microbiologia e controle de qualidade</div></div>
+        <div class="item"><div class="time">10h45</div><div class="desc">Encerramento e networking</div></div>
+      </div>
+    </div>
+
+    <!-- RSVP -->
+    <div class="rsvp">
+      <h2>Confirme sua presença</h2>
+      <p class="note">Vagas limitadas. O endereço completo e as orientações de acesso serão enviados após a confirmação.</p>
+      <div class="deadline">Confirme até 10 de junho de 2026</div>
+      <br />
+      <a class="btn-wa" id="waBtn"
+         href="https://wa.me/5519999999999?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20Visita%20%C3%A0%20F%C3%A1brica%20Lallemand%20em%2005%2F08%2F2026."
+         target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.7.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.2z"/></svg>
+        <span id="waLabel">Confirmar pelo WhatsApp</span>
+      </a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="foot">
+      <div class="real">Realização</div>
+      <div class="lockup" style="box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+        <img class="inovagro" src="assets/inovagro.png" alt="Inovagro" />
+        <span class="div"></span>
+        <img class="lallemand" src="assets/lallemand.webp" alt="Lallemand Plant Care" />
+      </div>
+      <div class="small">Piracicaba/SP · 2026</div>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('waBtn');
+      var label = document.getElementById('waLabel');
+      btn.addEventListener('click', function () {
+        // mark as confirmed after opening WhatsApp
+        setTimeout(function () {
+          btn.classList.add('done');
+          label.textContent = 'Presença confirmada ✓';
+        }, 400);
+      });
+    })();
+  </script>
+
+  <template id="__bundler_thumbnail">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#0E2A1C"/>
+      <g fill="none" stroke="#C9A24B" stroke-width="2">
+        <circle cx="50" cy="46" r="22"/>
+        <circle cx="50" cy="46" r="13"/>
+      </g>
+      <circle cx="44" cy="40" r="3" fill="#C9A24B"/>
+      <circle cx="56" cy="50" r="4" fill="#C9A24B"/>
+      <circle cx="48" cy="54" r="2.5" fill="#C9A24B"/>
+    </svg>
+  </template>
+</body>
+</html>
